@@ -12,24 +12,24 @@
 
 ## Contents
 
-*   [What is this?](#what-is-this)
-*   [When should I use this?](#when-should-i-use-this)
-*   [Install](#install)
-*   [Use](#use)
-*   [API](#api)
-    *   [`unified().use(remarkMath[, options])`](#unifieduseremarkmath-options)
-    *   [`Options`](#options)
-*   [Authoring](#authoring)
-*   [HTML](#html)
-*   [CSS](#css)
-*   [Syntax](#syntax)
-*   [Syntax tree](#syntax-tree)
-*   [Types](#types)
-*   [Compatibility](#compatibility)
-*   [Security](#security)
-*   [Related](#related)
-*   [Contribute](#contribute)
-*   [License](#license)
+* [What is this?](#what-is-this)
+* [When should I use this?](#when-should-i-use-this)
+* [Install](#install)
+* [Use](#use)
+* [API](#api)
+  * [`unified().use(remarkMath[, options])`](#unifieduseremarkmath-options)
+  * [`Options`](#options)
+* [Authoring](#authoring)
+* [HTML](#html)
+* [CSS](#css)
+* [Syntax](#syntax)
+* [Syntax tree](#syntax-tree)
+* [Types](#types)
+* [Compatibility](#compatibility)
+* [Security](#security)
+* [Related](#related)
+* [Contribute](#contribute)
+* [License](#license)
 
 ## What is this?
 
@@ -139,8 +139,8 @@ Add support for math.
 
 ###### Parameters
 
-*   `options` ([`Options`][api-options], optional)
-    — configuration
+* `options` ([`Options`][api-options], optional)
+  — configuration
 
 ###### Returns
 
@@ -152,11 +152,11 @@ Configuration (TypeScript type).
 
 ###### Fields
 
-*   `singleDollarTextMath` (`boolean`, default: `true`)
-    — whether to support text math (inline) with a single dollar.
-    Single dollars work in Pandoc and many other places, but often interfere
-    with “normal” dollars in text.
-    If you turn this off, you can still use two or more dollars for text math.
+* `singleDollarTextMath` (`boolean`, default: `true`)
+  — whether to support text math (inline) with a single dollar.
+  Single dollars work in Pandoc and many other places, but often interfere
+  with “normal” dollars in text.
+  If you turn this off, you can still use two or more dollars for text math.
 
 ## Authoring
 
@@ -207,14 +207,16 @@ If you’re working with the syntax tree, you can register the new node types
 with `@types/mdast` by adding a reference:
 
 ```js
-// Register math nodes in mdast:
-/// <reference types="mdast-util-math" />
+/**
+ * @import {} from 'mdast-util-math' // Register math nodes.
+ * @import {Root} from 'mdast'
+ */
 
 import {visit} from 'unist-util-visit'
 
 function myRemarkPlugin() {
   /**
-   * @param {import('mdast').Root} tree
+   * @param {Root} tree
    *   Tree.
    * @returns {undefined}
    *   Nothing.
@@ -234,7 +236,7 @@ versions of Node.js.
 
 When we cut a new major release, we drop support for unmaintained versions of
 Node.
-This means we try to keep the current release line, `remark-math@^6`,
+This means we try to keep the current release line, `remark-math@6`,
 compatible with Node.js 16.
 
 This plugin works with unified version 6+ and remark version 14+.
@@ -248,15 +250,15 @@ attacks.
 
 ## Related
 
-*   [`remark-gfm`](https://github.com/remarkjs/remark-gfm)
-    — support GFM (autolink literals, footnotes, strikethrough, tables,
-    tasklists)
-*   [`remark-frontmatter`](https://github.com/remarkjs/remark-frontmatter)
-    — support frontmatter (YAML, TOML, and more)
-*   [`remark-directive`](https://github.com/remarkjs/remark-directive)
-    — support directives
-*   [`remark-mdx`](https://github.com/mdx-js/mdx/tree/main/packages/remark-mdx)
-    — support MDX (ESM, JSX, expressions)
+* [`remark-gfm`](https://github.com/remarkjs/remark-gfm)
+  — support GFM (autolink literals, footnotes, strikethrough, tables,
+  tasklists)
+* [`remark-frontmatter`](https://github.com/remarkjs/remark-frontmatter)
+  — support frontmatter (YAML, TOML, and more)
+* [`remark-directive`](https://github.com/remarkjs/remark-directive)
+  — support directives
+* [`remark-mdx`](https://github.com/mdx-js/mdx/tree/main/packages/remark-mdx)
+  — support MDX (ESM, JSX, expressions)
 
 ## Contribute
 
@@ -274,51 +276,45 @@ abide by its terms.
 
 <!-- Definitions -->
 
-[build-badge]: https://github.com/remarkjs/remark-math/workflows/main/badge.svg
+[api-options]: #options
 
-[build]: https://github.com/remarkjs/remark-math/actions
+[api-remark-math]: #unifieduseremarkmath-options
 
-[coverage-badge]: https://img.shields.io/codecov/c/github/remarkjs/remark-math.svg
-
-[coverage]: https://codecov.io/github/remarkjs/remark-math
-
-[downloads-badge]: https://img.shields.io/npm/dm/remark-math.svg
-
-[downloads]: https://www.npmjs.com/package/remark-math
-
-[size-badge]: https://img.shields.io/bundlejs/size/remark-math
-
-[size]: https://bundlejs.com/?q=remark-math
-
-[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
+[author]: https://rokt33r.github.io
 
 [backers-badge]: https://opencollective.com/unified/backers/badge.svg
 
-[collective]: https://opencollective.com/unified
+[build]: https://github.com/remarkjs/remark-math/actions
 
-[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
+[build-badge]: https://github.com/remarkjs/remark-math/workflows/main/badge.svg
 
 [chat]: https://github.com/remarkjs/remark/discussions
 
-[npm]: https://docs.npmjs.com/cli/install
+[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
+
+[coc]: https://github.com/remarkjs/.github/blob/main/code-of-conduct.md
+
+[collective]: https://opencollective.com/unified
+
+[contributing]: https://github.com/remarkjs/.github/blob/main/contributing.md
+
+[coverage]: https://codecov.io/github/remarkjs/remark-math
+
+[coverage-badge]: https://img.shields.io/codecov/c/github/remarkjs/remark-math.svg
+
+[downloads]: https://www.npmjs.com/package/remark-math
+
+[downloads-badge]: https://img.shields.io/npm/dm/remark-math.svg
 
 [esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
 [esmsh]: https://esm.sh
 
+[hast]: https://github.com/syntax-tree/hast
+
 [health]: https://github.com/remarkjs/.github
 
-[contributing]: https://github.com/remarkjs/.github/blob/main/contributing.md
-
-[support]: https://github.com/remarkjs/.github/blob/main/support.md
-
-[coc]: https://github.com/remarkjs/.github/blob/main/code-of-conduct.md
-
 [license]: https://github.com/remarkjs/remark-math/blob/main/license
-
-[author]: https://rokt33r.github.io
-
-[hast]: https://github.com/syntax-tree/hast
 
 [mdast-util-from-markdown]: https://github.com/syntax-tree/mdast-util-from-markdown
 
@@ -330,18 +326,24 @@ abide by its terms.
 
 [micromark-extension-math]: https://github.com/micromark/micromark-extension-math
 
+[npm]: https://docs.npmjs.com/cli/install
+
 [rehype]: https://github.com/rehypejs/rehype
 
 [remark]: https://github.com/remarkjs/remark
 
 [remark-rehype]: https://github.com/remarkjs/remark-rehype
 
+[size]: https://bundlejs.com/?q=remark-math
+
+[size-badge]: https://img.shields.io/bundlejs/size/remark-math
+
+[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
+
+[support]: https://github.com/remarkjs/.github/blob/main/support.md
+
 [typescript]: https://www.typescriptlang.org
 
 [unified]: https://github.com/unifiedjs/unified
 
 [wiki-xss]: https://en.wikipedia.org/wiki/Cross-site_scripting
-
-[api-options]: #options
-
-[api-remark-math]: #unifieduseremarkmath-options
